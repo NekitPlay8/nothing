@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Privacy Policy — Opening Trainer</title>
+<style>
+  :root{
+    --bg:#0d1117;
+    --panel:#141c2b;
+    --panel-2:#0f1725;
+    --line:#22304a;
+    --gold:#d8a13a;
+    --gold-soft:#f0c86e;
+    --ivory:#e7dcc0;
+    --text:#c7d2e3;
+    --text-dim:#6f7d95;
+  }
+
+  *{box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:Georgia,"Iowan Old Style","Times New Roman",serif;
+    min-height:100vh;
+    overflow-y:auto;
+    overflow-x:hidden;
+  }
+
+  /* faint file/rank grid lines running the length of the page */
+  .grid-lines{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    background-image:
+      repeating-linear-gradient(90deg, rgba(216,161,58,0.05) 0, rgba(216,161,58,0.05) 1px, transparent 1px, transparent 90px);
+    pointer-events:none;
+  }
+
+  .top-bar{
+    position:relative;
+    z-index:2;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 28px;
+    border-bottom:1px solid var(--line);
+    background:rgba(13,17,23,0.85);
+    backdrop-filter:blur(6px);
+    position:sticky;
+    top:0;
+  }
+
+  .tag{
+    font-family:"Courier New",monospace;
+    font-size:12px;
+    letter-spacing:2px;
+    color:var(--text-dim);
+    text-transform:uppercase;
+  }
+
+  .clock{
+    font-family:"Courier New",monospace;
+    font-size:13px;
+    color:var(--gold-soft);
+    border:1px solid var(--line);
+    padding:4px 10px;
+    border-radius:4px;
+    background:var(--panel-2);
+  }
+
+  main{
+    position:relative;
+    z-index:1;
+    max-width:700px;
+    margin:0 auto;
+    padding:70px 26px 140px;
+  }
+
+  .ledger-head{
+    margin-bottom:50px;
+  }
+
+  .ledger-head .kicker{
+    font-family:"Courier New",monospace;
+    font-size:12px;
+    color:var(--gold);
+    letter-spacing:3px;
+    text-transform:uppercase;
+    margin-bottom:16px;
+    display:block;
+  }
+
+  h1{
+    font-size:clamp(32px,7vw,50px);
+    margin:0 0 18px;
+    color:var(--ivory);
+    font-weight:normal;
+    line-height:1.1;
+    border-left:3px solid var(--gold);
+    padding-left:18px;
+  }
+
+  .desc{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:14.5px;
+    color:var(--text-dim);
+    padding-left:21px;
+    max-width:460px;
+    line-height:1.7;
+  }
+
+  .result-tag{
+    display:inline-block;
+    margin-top:22px;
+    margin-left:21px;
+    font-family:"Courier New",monospace;
+    font-size:12.5px;
+    color:var(--bg);
+    background:var(--gold-soft);
+    padding:5px 14px;
+    border-radius:3px;
+    font-weight:bold;
+    letter-spacing:1px;
+  }
+
+  /* the move ledger itself */
+  .ledger{
+    border-top:1px solid var(--line);
+  }
+
+  .move-row{
+    display:grid;
+    grid-template-columns:56px 1fr;
+    gap:22px;
+    padding:34px 0;
+    border-bottom:1px solid var(--line);
+    position:relative;
+  }
+
+  .move-num{
+    font-family:"Courier New",monospace;
+    font-size:22px;
+    color:var(--text-dim);
+    padding-top:2px;
+    position:relative;
+  }
+
+  .move-num::after{
+    content:".";
+  }
+
+  .move-row:hover .move-num{
+    color:var(--gold);
+  }
+
+  .move-body h2{
+    margin:0 0 12px;
+    font-size:20px;
+    font-weight:normal;
+    color:var(--ivory);
+    font-family:Georgia,serif;
+    letter-spacing:0.2px;
+  }
+
+  .move-body h2 .san{
+    font-family:"Courier New",monospace;
+    color:var(--gold-soft);
+    font-size:15px;
+    margin-right:10px;
+    border:1px solid var(--line);
+    padding:2px 8px;
+    border-radius:3px;
+    vertical-align:middle;
+  }
+
+  .move-body p{
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:15.5px;
+    line-height:1.85;
+    color:var(--text);
+    margin:0;
+  }
+
+  .move-body p a{
+    color:var(--gold-soft);
+    text-decoration:none;
+    border-bottom:1px dashed rgba(240,200,110,0.5);
+  }
+  .move-body p a:hover{
+    color:#fff;
+    border-bottom-style:solid;
+  }
+
+  /* small progress spine connecting moves, like a game timeline */
+  .ledger::before{
+    content:"";
+    position:absolute;
+    left:26px;
+    width:1px;
+    display:none;
+  }
+
+  .final{
+    margin-top:50px;
+    padding-top:30px;
+    text-align:center;
+  }
+
+  .final .board-dots{
+    display:flex;
+    justify-content:center;
+    gap:5px;
+    margin-bottom:24px;
+  }
+  .final .board-dots span{
+    width:7px;height:7px;
+    background:var(--line);
+    transform:rotate(45deg);
+  }
+  .final .board-dots span:nth-child(3n){background:var(--gold);}
+
+  .final .signoff{
+    font-family:"Courier New",monospace;
+    font-size:13px;
+    color:var(--text-dim);
+    letter-spacing:1px;
+  }
+  .final .signoff strong{
+    color:var(--gold-soft);
+    display:block;
+    font-family:Georgia,serif;
+    font-size:16px;
+    letter-spacing:normal;
+    margin-bottom:6px;
+  }
+
+  @media (max-width:560px){
+    main{padding:50px 18px 110px;}
+    h1{font-size:30px;padding-left:14px;}
+    .desc,.result-tag{padding-left:17px;margin-left:0;}
+    .move-row{grid-template-columns:36px 1fr;gap:14px;padding:26px 0;}
+    .move-num{font-size:18px;}
+    .move-body h2{font-size:17px;}
+    .move-body p{font-size:14.5px;}
+    .top-bar{padding:14px 18px;}
+  }
+
+  ::selection{background:var(--gold);color:#1a1200;}
+  ::-webkit-scrollbar{width:9px;}
+  ::-webkit-scrollbar-track{background:var(--bg);}
+  ::-webkit-scrollbar-thumb{background:var(--line);border-radius:5px;}
+  ::-webkit-scrollbar-thumb:hover{background:var(--gold);}
+</style>
+</head>
+<body>
+
+<div class="grid-lines"></div>
+
+<div class="top-bar">
+  <span class="tag">Opening Trainer</span>
+  <span class="clock">06-07-2026</span>
+</div>
+
+<main>
+
+  <div class="ledger-head">
+    <span class="kicker">Policy Notation · PP-01</span>
+    <h1>Privacy Policy</h1>
+    <p class="desc">Recorded here, move by move, is exactly how your information is — and mostly isn't — handled by the Opening Trainer app.</p>
+    <span class="result-tag">Effective 06-07-2026</span>
+  </div>
+
+  <div class="ledger">
+
+    <div class="move-row">
+      <div class="move-num">1</div>
+      <div class="move-body">
+        <h2><span class="san">Dev</span>The Developer</h2>
+        <p>It business support solutions built the Opening Trainer app as a Free app.</p>
+      </div>
+    </div>
+
+    <div class="move-row">
+      <div class="move-num">2</div>
+      <div class="move-body">
+        <h2><span class="san">0-0</span>No Data Collected</h2>
+        <p>The app does not collect, not share, and not store any personal data of the user.</p>
+      </div>
+    </div>
+
+    <div class="move-row">
+      <div class="move-num">3</div>
+      <div class="move-body">
+        <h2><span class="san">...</span>Future Changes</h2>
+        <p>This Privacy Policy may be updated from time to time for any reason. The Service Provider will notify you of any changes to the Privacy Policy by updating this page with the new Privacy Policy. You are advised to consult this Privacy Policy regularly for any changes, as continued use is deemed approval of all changes.</p>
+      </div>
+    </div>
+
+    <div class="move-row">
+      <div class="move-num">4</div>
+      <div class="move-body">
+        <h2><span class="san">!?</span>Get In Touch</h2>
+        <p>If you have any questions regarding privacy while using the Application, or have questions about the practices, please contact the Service Provider via email at <a href="mailto:help@it-business-supportsol.online">help@it-business-supportsol.online</a>.</p>
+      </div>
+    </div>
+
+    <div class="move-row">
+      <div class="move-num">5</div>
+      <div class="move-body">
+        <h2><span class="san">#</span>Effective Date</h2>
+        <p>This privacy policy is effective as of 06-07-2026.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="final">
+    <div class="board-dots">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="signoff">
+      <strong>Opening Trainer</strong>
+      It business support solutions
+    </div>
+  </div>
+
+</main>
+
+</body>
+</html>
